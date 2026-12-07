@@ -2,13 +2,15 @@
 
 A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 
-**Total time: 4 hours**
+**Total time: 6 hours**
 
 | Day | Date | What I worked on | Time |
 |---|---|---|---|
 | 1 | 11/10/2026 | Planning, schematic & PCB | 1.5 h |
 | 2 | 12/10/2026 | Case design | 1.5 h |
 | 3 | 13/10/2026 | Firmware, BOM & README | 1 h |
+| 4 | 09/11/2026 | README fix + BOM.csv | 1 h |
+| 5 | 07/12/2026 | Review fix: XIAO moved off SW1, new case | 1 h |
 
 ---
 
@@ -79,4 +81,66 @@ A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 - [ ] Order the PCB and parts
 - [ ] Print the case
 - [ ] Assemble, flash and test
-      
+
+---
+
+## Day 4 – 09/11/2026: README fix + BOM.csv
+**Time spent:** 1 hour
+
+### What I did
+- Found that **README.md was empty** on GitHub. It got wiped in an earlier commit by accident
+- Restored the full README from the last good version in the Git history
+  (features, renders, PCB + schematic images, BOM, keymap and firmware setup)
+- Added **BOM.csv** to the repo with the same parts as the README table:
+  part, quantity, price (AUD), supplier and AliExpress link for each item (≈ $46 total)
+
+### Problems I solved
+- The README was blank but still in the Git history, so nothing was lost:
+  I copied it back from the commit before it was emptied
+
+### Next steps
+- [ ] Submit for review
+
+---
+
+## Day 5 – 07/12/2026: Review fix – XIAO moved off SW1
+**Time spent:** 1 hour
+
+### Review feedback
+The reviewer pointed out that the XIAO sat on the back of the PCB **directly behind SW1**.
+With a through-hole XIAO the switch wouldn't sit right, and with SMD there's no room for
+the switch's legs to come through the board.
+
+### What I found
+- Checked the PCB: the XIAO's centre was exactly on SW1's centre, so SW1's centre post,
+  2 plastic pegs and 2 metal pins all went through the board where the XIAO sits
+- The case also didn't fit the PCB: the inside was ~19 mm wide but the PCB is 27 mm,
+  the corner screw posts overlapped the PCB corners, and there was no USB-C opening
+
+### What I changed
+**PCB**
+- Moved the XIAO **above SW1** (still on the back), 0.9 mm clear of SW1's pins,
+  with its USB-C facing the top edge of the board
+- Made the board ~15 mm longer to fit it (27 × 79.3 mm)
+- Put the 3 switches on an exact **19.05 mm** pitch (it was 19.75 / 19.0)
+- Re-routed every track (1 via). Each switch still goes to the same pin:
+  SW1 → D10, SW2 → D9, SW3 → D8, all to GND, so the schematic didn't change
+- Checked clearances, holes and connections: nothing overlaps the XIAO now
+
+**Case v2**
+- New case built around the new PCB, same style as before (solid tray, 3 mm top plate,
+  4 × M3 screws into heat-set inserts) and my name engraving kept
+- PCB rests on 2 rails; USB-C opening at the XIAO end, big enough for the plug
+- Plate thinned to 1.5 mm round each switch so the switch clips snap in
+- Size: about 93 × 41 × 16 mm
+
+### What I learned
+- Always check what's on the **back** of the board under the switches: MX switches
+  have a centre post and 4 legs that go right through the PCB
+- Put the case and PCB together in CAD before submitting to catch fit problems
+
+### Next steps
+- [ ] Run DRC in KiCad and regenerate the Gerbers
+- [ ] Flash CircuitPython before closing the case (the XIAO's BOOT button faces the bottom)
+- [ ] Resubmit for review
+
