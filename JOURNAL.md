@@ -90,6 +90,8 @@ A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 - Added **BOM.csv** to the repo with the same parts as the README table:
   part, quantity, price (AUD), supplier and AliExpress link for each item (≈ $46 total)
 
+<img width="861" height="903" alt="image" src="https://github.com/user-attachments/assets/a8ec4e77-5441-454a-b1ad-b638801c3b22" />
+
 ### Problems I solved
 - The README was blank but still in the Git history, so nothing was lost:
   I copied it back from the commit before it was emptied
@@ -129,6 +131,8 @@ the switch's legs to come through the board.
 - PCB rests on 2 rails; USB-C opening at the XIAO end, big enough for the plug
 - Plate thinned to 1.5 mm round each switch so the switch clips snap in
 - Size: about 93 × 41 × 16 mm
+
+<img width="421" height="1002" alt="image" src="https://github.com/user-attachments/assets/85a145e9-f2bb-4888-a11d-0a16baf0db92" />
 
 ### What I learned
 - Always check what's on the **back** of the board under the switches: MX switches
