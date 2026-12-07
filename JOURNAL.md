@@ -26,10 +26,6 @@ A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 - Added mounting holes for M3 screws so the PCB screws into the case
 - Ran DRC and fixed the errors
 
-### Problems
-- [e.g. the first switch footprint was the wrong spacing, swapped to the MX 1U footprint]
-- [e.g. traces were too close to a mounting hole, rerouted]
-
 <img width="1015" height="492" alt="image" src="https://github.com/user-attachments/assets/493e2647-9d09-40dc-bc78-762cf4e1a041" />
 <img width="608" height="698" alt="image" src="https://github.com/user-attachments/assets/a3647489-39fa-47f9-a7d1-33540bec0660" />
 
@@ -39,7 +35,7 @@ A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 **Time spent:** 1.5 hours
 
 ### What I did
-- Modelled the case in [Fusion 360 / Onshape] around the PCB outline
+- Modelled the case in Fusion 360 around the PCB outline
 - Two-part case: a **top plate** that holds the switches and a **bottom shell**
   that holds the PCB
 - Added bosses for **M3 × 5 mm brass heat-set inserts** so the case can be
@@ -107,7 +103,7 @@ A 3-key media macropad built on the Seeed XIAO RP2040, running KMK firmware.
 **Time spent:** 1 hour
 
 ### Review feedback
-The reviewer pointed out that the XIAO sat on the back of the PCB **directly behind SW1**.
+My design was checked by a Forge reviewer, who pointed out that the XIAO sat on the back of the PCB **directly behind SW1**.
 With a through-hole XIAO the switch wouldn't sit right, and with SMD there's no room for
 the switch's legs to come through the board.
 
@@ -140,7 +136,7 @@ the switch's legs to come through the board.
 - Put the case and PCB together in CAD before submitting to catch fit problems
 
 ### Next steps
-- [ ] Run DRC in KiCad and regenerate the Gerbers
+- [x] Run DRC in KiCad (0 errors, 0 unconnected) and regenerate the Gerbers
 - [ ] Flash CircuitPython before closing the case (the XIAO's BOOT button faces the bottom)
 - [ ] Resubmit for review
 
