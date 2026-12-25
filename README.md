@@ -31,13 +31,16 @@ Hackpad is an ultra-compact, custom-built 3-key mechanical macropad powered by t
 
 ## Bill of Materials (BOM)
 
-| Component | Description | Estimated Price (AUD) | Link |
-| :--- | :--- | :---: | :--- |
-| **Microcontroller** | Seeed XIAO RP2040 Development Board | ~$16.00 | [Aliexpress](https://www.aliexpress.com/item/1005007427287029.html) |
-| **Switches** | MX-style mechanical switches (Linear/Tactile) | ~$11.00 | [Aliexpress](https://www.aliexpress.com/item/1005008904106530.html) |
-| **Keycaps** | Blank DSA Profile PBT Keycaps | ~$5.00 | [Aliexpress](https://www.aliexpress.com/item/1005002976015114.html) |
-| **Screws** | M3 × 16mm socket head screws | ~$9.00 | [Aliexpress](https://www.aliexpress.com/item/1005005041733771.html) |
-| **Threaded Inserts**| M3 × 5mm (OD) × 4mm (L) brass heatset inserts | ~$5.00 | [Aliexpress](https://www.aliexpress.com/item/1005004701945081.html) |
+| Component | Description | Estimated Price (AUD) | Estimated Price (USD) | Link |
+| :--- | :--- | :---: | :---: | :--- |
+| **Microcontroller** | Seeed XIAO RP2040 Development Board | ~A$16.00 | ~US$10.52 | [Aliexpress](https://www.aliexpress.com/item/1005007427287029.html) |
+| **Switches** | MX-style mechanical switches (Linear/Tactile) | ~A$11.00 | ~US$7.24 | [Aliexpress](https://www.aliexpress.com/item/1005008904106530.html) |
+| **Keycaps** | Blank DSA Profile PBT Keycaps | ~A$5.00 | ~US$3.29 | [Aliexpress](https://www.aliexpress.com/item/1005002976015114.html) |
+| **Screws** | M3 × 16mm socket head screws | ~A$9.00 | ~US$5.92 | [Aliexpress](https://www.aliexpress.com/item/1005005041733771.html) |
+| **Threaded Inserts**| M3 × 5mm (OD) × 4mm (L) brass heatset inserts | ~A$5.00 | ~US$3.29 | [Aliexpress](https://www.aliexpress.com/item/1005004701945081.html) |
+| **PCB** | Custom PCB, 5 pcs + shipping (JLCPCB) | ~A$18.00 | ~US$11.84 | [JLCPCB](https://jlcpcb.com) |
+| **3D printing** | PLA filament, ~40 g of a 1 kg roll (top + bottom case) | ~A$2.00 | ~US$1.32 | [Aliexpress](https://www.aliexpress.com/item/1005006789571723.html) |
+| **Total** | | **~A$66.00** | **~US$43.42** | |
 
 ---
 
@@ -71,38 +74,38 @@ The Hackpad runs on **CircuitPython** paired with the **KMK Keyboard Firmware fr
 Save the following production code to your `CIRCUITPY` drive as **`code.py`**:
 
 ```python
+# Hackpad firmware - CircuitPython + KMK
+# Each switch is wired straight from a XIAO pin to GND (no matrix, no diodes):
+#   SW1 -> D10, SW2 -> D9, SW3 -> D8
 import board
 from kmk.kmk_keyboard import KMKKeyboard
 from kmk.keys import KC
-from kmk.scanners import DiodeOrientation
+from kmk.scanners.keypad import KeysScanner
 from kmk.extensions.media_keys import MediaKeys
 from kmk.modules.tapdance import TapDance
 
 keyboard = KMKKeyboard()
 
-# Enable media controls and Tap Dance features
+# Direct pins: pressed = pulled LOW to GND, internal pull-ups on
+keyboard.matrix = KeysScanner(
+    pins=[board.D10, board.D9, board.D8],
+    value_when_pressed=False,
+    pull=True,
+)
+
 keyboard.extensions.append(MediaKeys())
+
 tapdance = TapDance()
-tapdance.tap_time = 250  # Double-tap window in milliseconds
+tapdance.tap_time = 250          # ms window for a double tap
 keyboard.modules.append(tapdance)
 
-# Matrix hardware layout pins for Hackpad
-keyboard.col_pins = (board.D9,)
-keyboard.row_pins = (board.D10, board.D11)
-keyboard.diode_orientation = DiodeOrientation.COL2ROW
+# Tap = first key, double tap = second key
+MUTE_PLAY = KC.TD(KC.AUDIO_MUTE, KC.MEDIA_PLAY_PAUSE)
+VOLUP_NEXT = KC.TD(KC.AUDIO_VOL_UP, KC.MEDIA_NEXT_TRACK)
+VOLDN_PREV = KC.TD(KC.AUDIO_VOL_DOWN, KC.MEDIA_PREV_TRACK)
 
-# Configure Tap Dance Macros (Single Tap, Double Tap)
-MUTE_PAUSE = KC.TD(KC.AUDIO_MUTE, KC.MEDIA_PLAY_PAUSE)
-VOL_UP_FORWARD = KC.TD(KC.AUDIO_VOL_UP, KC.MEDIA_NEXT_TRACK)
-VOL_DOWN_BACK = KC.TD(KC.AUDIO_VOL_DOWN, KC.MEDIA_PREV_TRACK)
-
-# Apply configuration to keys mapping
 keyboard.keymap = [
-    [
-        MUTE_PAUSE,       # Key 1
-        VOL_UP_FORWARD,   # Key 2
-        VOL_DOWN_BACK     # Key 3
-    ]
+    [MUTE_PLAY, VOLUP_NEXT, VOLDN_PREV],
 ]
 
 if __name__ == "__main__":
